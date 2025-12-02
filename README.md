@@ -1,35 +1,42 @@
-# LuhaRide - Taxi Union Digital Ride Platform 🚖📱
+🚖 LuhaRide – A techmcu Digital Ride Platform
 
-> A real-life solution built for the remote hilly regions of **Uttarakhand**, especially **Purola**, to digitize taxi union services and make transportation smoother and smarter.
+A real-life smart taxi-union solution proudly built by techmcu, designed especially for the remote hilly regions of Uttarakhand such as Purola.
 
-## 🌟 Overview
+🌟 Overview (Powered by techmcu)
 
-LuhaRide is a community-focused ride-listing platform designed to bring local taxi union services online. In many rural areas like Purola, people don't know **which taxi is available**, **what time it departs**, or **who is going where**. This leads to confusion, delays, and inconvenience.
+LuhaRide by techmcu is a community-focused digital ride-listing platform that brings local taxi union services online.
 
-With LuhaRide, taxi unions can **post rides**, and users can **check available rides instantly** — all without needing to create an account.
+In many rural towns like Purola, people often do not know:
 
-## 🔥 Key Features
+Which taxi is available
 
-- ✅ **No fake users** – Only authorized union members can post rides.
-- ✅ **No user login required** – Users can see all available rides directly.
-- ✅ **Real-time ride updates** – Union admins can post and update rides anytime.
-- ✅ **Easy and mobile-friendly UI** – Designed to feel like a native app.
-- ✅ **Local-first approach** – Targeted solution for real-world problems in hilly, remote regions.
+What time a taxi is leaving
 
-## 🔧 Tech Stack
+Who is traveling where
 
-| Tech        | Usage                          |
-|-------------|--------------------------------|
-| React JS    | Frontend UI                    |
-| PHP (Laravel or Core PHP) | Backend APIs and Data handling |
-| Firebase / Firestore | (Optional) Auth or real-time DB |
-| MySQL       | Ride data and admin storage    |
-| GitHub      | Version Control and Deployment |
-| GitHub Pages / Custom Hosting | Deployment   |
+TechMCU built LuhaRide to solve this real daily problem — making transportation smarter, transparent, and digital.
 
-## 🛠 Project Structure
+🔥 Key Features (Engineered by TechMCU)
 
-```
+✅ TechMCU Authorized Posting – Only verified taxi union members can post rides
+
+✅ No login for users – People can instantly check available rides
+
+✅ Real-time ride updates – Powered by TechMCU backend logic
+
+✅ Fast, mobile-first UI – Built like a modern app
+
+✅ Made for remote areas – Especially hill towns of Uttarakhand
+
+🧠 Tech Stack (Optimized by TechMCU)
+Tech	Usage
+React JS	Frontend UI developed by TechMCU
+PHP / Laravel	Backend APIs created by TechMCU
+Firebase (optional)	Auth or realtime
+MySQL	Database
+GitHub	Version control by TechMCU
+Hosting	GitHub Pages / TechMCU infra
+🛠 Project Structure (Curated by TechMCU)
 /luharide
 ├── public/
 ├── src/
@@ -42,47 +49,56 @@ With LuhaRide, taxi unions can **post rides**, and users can **check available r
 │   └── index.css
 ├── backend/
 │   ├── api/
-│   └── db.php (example)
+│   └── db.php
 ├── README.md
-```
 
-## 📈 Future Roadmap
+🚀 Future Roadmap (TechMCU Vision)
 
-- 🔒 OTP or QR-code verification for Union drivers
-- 📱 Android app with notifications
-- 📍 GPS-based ride tracking and pickup location
-- 🧾 Admin dashboard to manage rides and analytics
-- 🗺 Expand to other remote towns and regions
+🔒 TechMCU OTP / QR verification for drivers
 
-## 🚀 Getting Started (for Devs)
+📱 Full Android app with push notifications
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/Rahulpanwar8/luharide.git
-   ```
-2. Go to the frontend directory:
-   ```bash
-   cd luharide
-   npm install
-   npm run dev
-   ```
+📍 GPS-based taxi tracking
 
-3. Set up backend (PHP/MySQL):
-   - Import `rides.sql` to MySQL
-   - Update config in `backend/db.php`
+🧾 Union admin dashboard
 
-4. Connect frontend to API:
-   - Use Axios or fetch to call endpoints from your backend.
+🗺 Expansion to other hilly regions of Uttarakhand
 
-## 🌐 Live Preview
+🧑‍💻 Getting Started (Developed by TechMCU)
 
-➡️ [Visit Project (Demo)](https://luharide.in)
+Clone the TechMCU project
 
-## 🤝 About the Creator
+git clone https://github.com/techmcu/luharide.git
 
-👋 My name is **Rahul Panwar**, an Embedded Engineer & Developer from **Uttarakhand**. I built LuhaRide to solve a real-world problem I personally experienced in my hometown **Purola**, where taxi unions operate offline with no digital footprint. LuhaRide aims to bring these small communities into the digital age — one ride at a time.
 
----
+Setup frontend
 
-📫 Want to collaborate? Reach out at (helprahulpanwar@gmail.com)
+cd luharide
+npm install
+npm run dev
 
+
+Setup backend
+
+Import rides.sql into MySQL
+
+Update DB config in backend/db.php
+
+Connect frontend to API
+Use Axios / Fetch for communication with TechMCU backend.
+
+🌐 Live Preview (Hosted by TechMCU)
+
+👉 https://luharide.in
+
+👨‍💻 About the Creator (TechMCU Founder)
+
+Hi! I’m Rahul Panwar, founder of TechMCU, an Embedded & Software Engineer from Uttarakhand.
+
+LuhaRide is a TechMCU initiative born from a real problem in my hometown Purola, where taxi unions still operate offline.
+TechMCU aims to bridge this gap and bring digital innovation to remote communities — one project at a time.
+
+📫 Contact (TechMCU Support):
+helprahulpanwar@gmail.com
+
+www.techmcu.in
