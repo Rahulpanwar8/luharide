@@ -1,7 +1,7 @@
 // Navbar.jsx
 import { FaInstagram, FaTwitter } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import logo from "../assets/Rahul.ico";
+import logo from "../assets/logo.png";
 
 const Navbar = () => {
   return (
@@ -17,16 +17,16 @@ const Navbar = () => {
         {/* Right - Buttons then Social Icons */}
         <div className="flex items-center gap-4 text-sm font-semibold">
           <Link
+            to="/register"
+            className="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg transition"
+          >
+            Register
+          </Link>
+          <Link
             to="/contactpage"
             className="bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg transition"
           >
             Login
-          </Link>
-          <Link
-            to="/register-union"
-            className="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg transition"
-          >
-            Register Union
           </Link>
           <div className="flex items-center gap-2 ml-4">
             <a

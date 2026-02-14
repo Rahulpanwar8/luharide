@@ -1,10 +1,25 @@
 <?php
 require_once "config.php";
 
-// ✅ CORS & content headers
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: *");
+// CORS: allow production domain and localhost
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowed_origins = [
+    'https://luharide.in',
+    'http://luharide.in',
+    'http://localhost',
+    'http://127.0.0.1',
+    'http://localhost:5173',
+    'http://127.0.0.1:5173'
+];
+if ($origin && in_array($origin, $allowed_origins, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header("Vary: Origin");
+} else {
+    header("Access-Control-Allow-Origin: *");
+}
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Max-Age: 86400");
 header("Content-Type: application/json; charset=utf-8");
 
 // ✅ Handle preflight request
@@ -24,7 +39,8 @@ $contact  = trim($data['contact'] ?? '');
 $vehicle  = trim($data['vehicle'] ?? '');
 
 // ✅ Start SQL query
-$sql = "SELECT * FROM rides WHERE 1=1";
+// Only select fields needed by the UI to reduce payload
+$sql = "SELECT id, name, from_place, to_place, ride_date, ride_time, contact_number, whatsapp_number, vehicle_number FROM rides WHERE 1=1";
 $params = [];
 $types  = "";
 

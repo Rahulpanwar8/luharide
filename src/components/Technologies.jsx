@@ -33,7 +33,7 @@ const Technologies = () => {
 
       field === "from_place" ? setFromSug(res.data) : setToSug(res.data);
     } catch (e) {
-      console.error(`${field} suggest failed`, e);
+      // console.error(`${field} suggest failed`, e);
     }
   };
 
@@ -53,7 +53,7 @@ const Technologies = () => {
       });
       setResults(res.data);
     } catch (error) {
-      console.error("Search failed", error);
+      // console.error("Search failed", error);
       alert("Something went wrong!");
     } finally {
       setLoading(false);
@@ -89,7 +89,7 @@ const Technologies = () => {
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-3xl space-y-4 bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-4 sm:p-6 mt-8"
+        className="w-full max-w-4xl space-y-4 bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-2 sm:p-4 mt-8"
       >
         {/* From & To */}
         <div className="flex flex-col sm:flex-row gap-4">
@@ -178,63 +178,69 @@ const Technologies = () => {
       </motion.div>
 
       {/* Results */}
-      <div ref={resultRef} className="mt-10 w-full max-w-4xl space-y-4">
-        {hasSearched && results.length === 0 ? (
-          <p className="text-center text-gray-400">No results found.</p>
-        ) : (
-          results.length > 0 && (
-            <>
-              <p className="text-sm text-gray-400 mb-2">
-                Showing <span className="text-cyan-400 font-semibold">{results.length}</span> results
+<div ref={resultRef} className="mt-8 w-full max-w-5xl space-y-4">
+  {hasSearched && results.length === 0 ? (
+    <p className="text-center text-gray-400">No results found.</p>
+  ) : (
+    results.length > 0 && (
+      <>
+        <p className="text-sm text-gray-400 mb-3">
+          Showing <span className="text-cyan-400 font-semibold">{results.length}</span> results
+        </p>
+
+        {results.map((ride) => (
+          <motion.div
+            key={ride.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35 }}
+            className="bg-gradient-to-br from-neutral-900 to-neutral-800 border border-white/10 p-4 rounded-2xl shadow-lg hover:shadow-cyan-500/10 transition-shadow"
+          >
+            {/* Name */}
+            <h3 className="text-lg font-bold text-white mb-2">{ride.name}</h3>
+
+            {/* Ride details */}
+            <div className="space-y-1 text-white/90 text-sm">
+              <p>
+                <strong>From:</strong> {ride.from_place} &nbsp;|&nbsp; <strong>To:</strong> {ride.to_place}
               </p>
+              <p>
+                <strong>Date:</strong> {ride.ride_date} &nbsp;|&nbsp; <strong>Time:</strong> {ride.ride_time}
+              </p>
+              <p className="text-cyan-300 font-semibold">
+                <strong>🚗 Vehicle:</strong> {ride.vehicle_number || "N/A"}
+              </p>
+            </div>
 
-              {results.map((ride) => (
-                <motion.div
-                  key={ride.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35 }}
-                  className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 sm:p-5 rounded-2xl shadow-lg"
-                >
-                  <h3 className="text-lg font-bold text-white">{ride.name}</h3>
-                  <p className="text-white/90">
-                    <strong>From:</strong> {ride.from_place} &nbsp;|&nbsp; <strong>To:</strong> {ride.to_place}
-                  </p>
-                  <p className="text-white/90">
-                    <strong>Date:</strong> {ride.ride_date} &nbsp;|&nbsp; <strong>Time:</strong> {ride.ride_time}
-                  </p>
-                  <p className="text-white/90">
-                    <strong>Vehicle:</strong> {ride.vehicle_number || "N/A"}
-                  </p>
+            {/* Buttons */}
+            {/* Action Buttons */}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-                    {ride.contact_number && (
-                      <a
-                        href={`tel:${ride.contact_number}`}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-400/20 hover:bg-emerald-300/30 text-emerald-200 font-semibold shadow-sm transition duration-300"
-                      >
-                        📞 <span className="underline">Call</span>
-                      </a>
-                    )}
+<div className="flex justify-center gap-3 mt-3">
+  <a
+    href={`tel:${ride.contact_number}`}
+    className="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-green-700 transition leading-none"
+    style={{ lineHeight: '1.2', whiteSpace: 'nowrap' }}
+  >
+    📞 Call Driver
+  </a>
+  <a
+    href={`https://wa.me/${ride.whatsapp_number || ride.contact_number}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-green-600 transition leading-none"
+    style={{ lineHeight: '1.2', whiteSpace: 'nowrap' }}
+  >
+    💬 WhatsApp
+  </a>
+</div>
 
-                    {ride.whatsapp_number && (
-                      <a
-                        href={`https://wa.me/${ride.whatsapp_number}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-300/20 hover:bg-lime-200/30 text-lime-200 font-semibold shadow-sm transition duration-300"
-                      >
-                        🟢 <span className="underline">WhatsApp</span>
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </>
-          )
-        )}
-      </div>
+          </motion.div>
+        ))}
+      </>
+    )
+  )}
+</div>
     </div>
   );
 };

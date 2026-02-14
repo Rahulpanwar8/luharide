@@ -16,13 +16,6 @@ const Contact = () => {
           📞 Contact Taxi Union
         </button>
 
-        {/* Report / Suggestion Button */}
-        <button
-          onClick={() => navigate("/report")}
-          className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
-        >
-          📝 Report / Suggestion
-        </button>
       </div>
     </div>
   );
